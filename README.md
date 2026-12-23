@@ -29,3 +29,17 @@ Lần cài đầu tiên chọn cách lưu sổ cho tài khoản hệ điều hà
 | Windows | `%LOCALAPPDATA%\vn.spinxfina.desktop\books\` |
 
 Nên sao lưu sổ bằng **Sao lưu sổ** trước khi nâng cấp.
+
+## Skill kế toán cho AI agent
+
+[`skills/spinxfina-ke-toan`](skills/spinxfina-ke-toan) là skill theo chuẩn mở [Agent Skills](https://agentskills.io), dùng được với Claude và ChatGPT/Codex. Skill hướng dẫn agent dùng MCP của máy chủ SpinxFina để đọc và đối soát hóa đơn đầu vào, lập bút toán **nháp**, đối chiếu công nợ 131/331, đọc báo cáo và phiếu cuối kỳ. Agent không duyệt, ghi sổ hay khóa kỳ. Những việc đó vẫn do người làm trong ứng dụng.
+
+**Cần có:** máy chủ SpinxFina có endpoint `/mcp` và một khóa truy cập cho agent, nên dùng vai trò `intake`, `reconcile`, `reporter` hoặc `auditor`. Cách kết nối Claude Code, Claude Desktop, Codex và OpenAI API nằm trong [ket-noi.md](skills/spinxfina-ke-toan/references/ket-noi.md).
+
+| Ứng dụng | Cài skill |
+| --- | --- |
+| Claude (web, desktop) | Tải [spinxfina-ke-toan.zip](https://github.com/lvphuong/spinxfina-releases/raw/main/skills/spinxfina-ke-toan.zip) lên phần Skills trong cài đặt |
+| Claude Code | Chép thư mục `skills/spinxfina-ke-toan` vào `~/.claude/skills/` |
+| Codex, ChatGPT desktop | Dùng `$skill-installer` với đường dẫn GitHub của thư mục skill, hoặc chép thư mục vào thư mục skills của Codex |
+
+ChatGPT web và Claude.ai web hiện chỉ nhận MCP có OAuth hoặc không xác thực. MCP SpinxFina dùng khóa Bearer nên chưa kết nối trực tiếp được từ hai nơi này. Dữ liệu sổ sẽ được gửi tới nhà cung cấp mô hình bạn chọn, vì vậy hãy dùng sổ thử hoặc dữ liệu đã được đơn vị chấp thuận.
